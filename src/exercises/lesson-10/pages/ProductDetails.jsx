@@ -1,13 +1,18 @@
 import { Link, useParams } from 'react-router';
+import { BASE } from '../basePath.js';
 
 export default function ProductDetails({ products }) {
-  const id = null;
+  // useParams() always returns strings
+  const { id } = useParams();
 
   const product = products.find((p) => p.id === id);
 
   return (
     <section>
-      <h2>Product Details</h2>``
+      <h2>Product Details</h2>
+      <p>
+        Product id from the URL: <code>{id}</code>
+      </p>
       {product ? (
         <div
           style={{ border: '1px solid #ddd', borderRadius: 10, padding: 12 }}
@@ -28,7 +33,9 @@ export default function ProductDetails({ products }) {
           No product found for id: <code>{String(id)}</code>
         </p>
       )}
-      <div style={{ marginTop: 12 }}>Go Home</div>
+      <div style={{ marginTop: 12 }}>
+        <Link to={BASE}>Go Home</Link>
+      </div>
     </section>
   );
 }
